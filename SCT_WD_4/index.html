@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SCT_WD_4 — To-Do Web App</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg"></div>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="logo">✓</span>
+      <div>
+        <h1>To-Do Web App</h1>
+        <p class="subtitle">Task 04</p>
+      </div>
+    </div>
+
+    <div class="searchbar">
+      <input id="search" type="search" placeholder="Search tasks… ( / )" aria-label="Search tasks" />
+      <button class="btn ghost" id="clearSearch" title="Clear">✕</button>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <section class="card create">
+      <form id="createForm" autocomplete="off">
+        <input id="title" type="text" placeholder="What do you want to get done?" required aria-label="Task title" />
+        <div class="row">
+          <input id="due" type="datetime-local" aria-label="Due date and time" />
+          <select id="priority" aria-label="Priority">
+            <option value="normal" selected>Priority: Normal</option>
+            <option value="low">Priority: Low</option>
+            <option value="high">Priority: High</option>
+          </select>
+          <input id="category" type="text" placeholder="Category (e.g., Work)" aria-label="Category" />
+          <button class="btn primary" type="submit" aria-label="Add task">Add Task</button>
+        </div>
+      </form>
+    </section>
+
+   
+    <section class="toolbar card">
+      <div class="tabs" role="tablist" aria-label="Filter tasks">
+        <button class="tab active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="tab" data-filter="active" role="tab">Active</button>
+        <button class="tab" data-filter="done" role="tab">Completed</button>
+      </div>
+
+      <div class="sorters">
+        <label>
+          Sort by:
+          <select id="sort">
+            <option value="created_desc">Newest</option>
+            <option value="created_asc">Oldest</option>
+            <option value="due_asc">Due ↑</option>
+            <option value="due_desc">Due ↓</option>
+            <option value="priority_desc">Priority</option>
+            <option value="title_asc">Title A–Z</option>
+          </select>
+        </label>
+        <button id="clearDone" class="btn ghost">Clear completed</button>
+      </div>
+    </section>
+
+    
+    <section class="card list">
+      <ul id="list" aria-live="polite" aria-label="Task list"></ul>
+      <div id="empty" class="empty">
+        <div class="emoji">🗒️</div>
+        <p>No tasks yet. Add your first one above!</p>
+      </div>
+    </section>
+
+
+    <section class="stats">
+      <div class="pill">Total: <span id="statTotal">0</span></div>
+      <div class="pill">Active: <span id="statActive">0</span></div>
+      <div class="pill">Done: <span id="statDone">0</span></div>
+    </section>
+  </main>
+
+  
+
+  <template id="itemTpl">
+    <li class="item">
+      <label class="check">
+        <input type="checkbox" class="toggle" />
+        <span class="box" aria-hidden="true"></span>
+      </label>
+
+      <div class="content">
+        <div class="title" contenteditable="false"></div>
+        <div class="meta">
+          <span class="chip due hidden"></span>
+          <span class="chip category hidden"></span>
+          <span class="chip priority">Normal</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn icon edit" title="Edit (e)">✎</button>
+        <button class="btn icon delete" title="Delete (Del)">🗑</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
